@@ -60,13 +60,14 @@ export default function HomePage() {
               and hear back {siteConfig.responseTime}.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <LinkButton href="/quote">Get a Free Quote</LinkButton>
+              <LinkButton href="/quote">Get a Free Quote — takes 30 seconds</LinkButton>
               <LinkButton href={siteConfig.textHref} variant="ghost">
                 Text Us
               </LinkButton>
             </div>
             <p className="mt-5 text-[13.5px] text-ink-faint">
-              Free, no-obligation quotes &middot; Serving {siteConfig.serviceAreas.join(", ")}
+              Just your name, number, and address to get started &middot; Serving{" "}
+              {siteConfig.serviceAreas.join(", ")}
             </p>
           </div>
         </Container>

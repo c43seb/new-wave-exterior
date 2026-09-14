@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
     `Phone: ${data.phone}`,
     `Email: ${data.email || "(not provided)"}`,
     `Address / ZIP: ${data.address}`,
-    `Services: ${data.services.join(", ")}`,
+    `Services: ${data.services.length ? data.services.join(", ") : "(not specified — ask on the call)"}`,
     `Interior/exterior: ${data.windowSide || "(not specified)"}`,
     `Approx. window count: ${data.windowCount || "(not specified)"}`,
     `Property type: ${data.propertyType || "(not specified)"}`,

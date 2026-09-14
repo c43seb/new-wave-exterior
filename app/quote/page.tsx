@@ -19,8 +19,8 @@ export default function QuotePage() {
           <Eyebrow>Get started</Eyebrow>
           <h1 className="mt-4 text-[2.1rem] sm:text-[2.8rem]">Request your free quote</h1>
           <p className="mt-3 text-[15.5px] text-ink-soft">
-            Fill this out with a few details and we&rsquo;ll follow up {siteConfig.responseTime}.
-            Nothing is billed for a quote.
+            Just your name, number, and address — that&rsquo;s all it takes. We&rsquo;ll follow up{" "}
+            {siteConfig.responseTime} to sort out the rest. Nothing is billed for a quote.
           </p>
         </div>
         <div className="max-w-[760px]">

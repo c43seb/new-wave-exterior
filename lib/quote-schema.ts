@@ -16,13 +16,11 @@ export const quoteSchema = z.object({
     .union([z.string().trim().email("Enter a valid email address."), z.literal("")])
     .optional(),
   address: z.string().trim().min(5, "Enter your property address or ZIP code."),
-  services: z.array(z.string()).min(1, "Select at least one service."),
+  services: z.array(z.string()).optional().default([]),
   windowSide: z.enum(windowSides).optional().or(z.literal("")),
   windowCount: z.enum(windowCountRanges).optional().or(z.literal("")),
   propertyType: z.enum(propertyTypes).optional().or(z.literal("")),
-  contactMethod: z.enum(contactMethods, {
-    errorMap: () => ({ message: "Select how you'd like to be contacted." }),
-  }),
+  contactMethod: z.enum(contactMethods).default("Phone call"),
   preferredDate: z.string().optional(),
   message: z.string().trim().max(2000).optional(),
   consent: z.literal(true, {

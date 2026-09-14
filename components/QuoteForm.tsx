@@ -179,113 +179,127 @@ export function QuoteForm() {
           {errors.address ? <p id="address-error" className={errorClasses}>{errors.address[0]}</p> : null}
         </div>
 
-        <fieldset className="sm:col-span-2">
-          <legend className={labelClasses}>
-            Services wanted <span className="text-sun">*</span>
-          </legend>
-          <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
-            {enabledServices.map((service) => (
-              <label
-                key={service.slug}
-                className="tap-target flex items-center gap-2.5 rounded-sm border border-line-strong bg-bg-sunken px-3 py-[10px] text-[14.5px]"
-              >
-                <input
-                  type="checkbox"
-                  name="serviceCheckbox"
-                  value={service.slug}
-                  checked={services.includes(service.slug)}
-                  onChange={(e) => {
-                    setServices((prev) =>
-                      e.target.checked
-                        ? [...prev, service.slug]
-                        : prev.filter((s) => s !== service.slug)
-                    );
-                  }}
-                  className="h-4 w-4 flex-shrink-0 accent-accent"
-                />
-                {service.name}
-              </label>
-            ))}
-          </div>
-          {errors.services ? <p className={errorClasses}>{errors.services[0]}</p> : null}
-        </fieldset>
-
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="windowSide" className={labelClasses}>
-            Interior, exterior, or both <span className="font-normal text-ink-faint">(optional)</span>
-          </label>
-          <select id="windowSide" name="windowSide" className={fieldClasses} defaultValue="">
-            <option value="">Not sure yet</option>
-            {windowSides.map((v) => (
-              <option key={v} value={v}>{v}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="windowCount" className={labelClasses}>
-            Approximate number of windows <span className="font-normal text-ink-faint">(optional)</span>
-          </label>
-          <select id="windowCount" name="windowCount" className={fieldClasses} defaultValue="">
-            <option value="">Not sure</option>
-            {windowCountRanges.map((v) => (
-              <option key={v} value={v}>{v}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="propertyType" className={labelClasses}>
-            Property type <span className="font-normal text-ink-faint">(optional)</span>
-          </label>
-          <select id="propertyType" name="propertyType" className={fieldClasses} defaultValue="">
-            <option value="">Prefer not to say</option>
-            {propertyTypes.map((v) => (
-              <option key={v} value={v}>{v}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="preferredDate" className={labelClasses}>
-            Preferred date <span className="font-normal text-ink-faint">(optional)</span>
-          </label>
-          <input id="preferredDate" name="preferredDate" type="date" className={fieldClasses} />
-        </div>
-
-        <fieldset className="sm:col-span-2">
-          <legend className={labelClasses}>
-            Preferred contact method <span className="text-sun">*</span>
-          </legend>
-          <div className="mt-2 flex flex-wrap gap-4">
-            {contactMethods.map((method) => (
-              <label key={method} className="tap-target flex items-center gap-2 text-[14.5px]">
-                <input type="radio" name="contactMethod" value={method} className="h-4 w-4 accent-accent" />
-                {method}
-              </label>
-            ))}
-          </div>
-          {errors.contactMethod ? <p className={errorClasses}>{errors.contactMethod[0]}</p> : null}
-        </fieldset>
-
-        <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="message" className={labelClasses}>
-            Anything else we should know? <span className="font-normal text-ink-faint">(optional)</span>
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={4}
-            className={`${fieldClasses} resize-y`}
-            placeholder="Gate code, pets, hard-to-reach areas, hard-water staining, etc."
-          />
-        </div>
-
         {/* Honeypot — hidden from real users, visible to bots that fill every field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="company">Company</label>
           <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
         </div>
+
+        <details className="group sm:col-span-2 rounded-sm border border-line-strong bg-bg-sunken open:pb-5">
+          <summary className="tap-target flex cursor-pointer list-none items-center justify-between px-3 py-[11px] text-[14.5px] font-semibold text-ink-soft marker:content-none">
+            <span>Add more details (optional) — helps us quote more accurately</span>
+            <svg
+              className="h-4 w-4 flex-shrink-0 text-ink-faint transition-transform group-open:rotate-180"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+
+          <div className="grid gap-5 px-3 pt-1 sm:grid-cols-2">
+            <fieldset className="sm:col-span-2">
+              <legend className={labelClasses}>Which service(s)?</legend>
+              <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
+                {enabledServices.map((service) => (
+                  <label
+                    key={service.slug}
+                    className="tap-target flex items-center gap-2.5 rounded-sm border border-line-strong bg-bg-raised px-3 py-[10px] text-[14.5px]"
+                  >
+                    <input
+                      type="checkbox"
+                      name="serviceCheckbox"
+                      value={service.slug}
+                      checked={services.includes(service.slug)}
+                      onChange={(e) => {
+                        setServices((prev) =>
+                          e.target.checked
+                            ? [...prev, service.slug]
+                            : prev.filter((s) => s !== service.slug)
+                        );
+                      }}
+                      className="h-4 w-4 flex-shrink-0 accent-accent"
+                    />
+                    {service.name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="sm:col-span-2">
+              <legend className={labelClasses}>Preferred contact method</legend>
+              <div className="mt-2 flex flex-wrap gap-4">
+                {contactMethods.map((method) => (
+                  <label key={method} className="tap-target flex items-center gap-2 text-[14.5px]">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      value={method}
+                      defaultChecked={method === "Phone call"}
+                      className="h-4 w-4 accent-accent"
+                    />
+                    {method}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="windowSide" className={labelClasses}>
+                Interior, exterior, or both
+              </label>
+              <select id="windowSide" name="windowSide" className={fieldClasses} defaultValue="">
+                <option value="">Not sure yet</option>
+                {windowSides.map((v) => (
+                  <option key={v} value={v}>{v}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="windowCount" className={labelClasses}>
+                Approximate number of windows
+              </label>
+              <select id="windowCount" name="windowCount" className={fieldClasses} defaultValue="">
+                <option value="">Not sure</option>
+                {windowCountRanges.map((v) => (
+                  <option key={v} value={v}>{v}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="propertyType" className={labelClasses}>
+                Property type
+              </label>
+              <select id="propertyType" name="propertyType" className={fieldClasses} defaultValue="">
+                <option value="">Prefer not to say</option>
+                {propertyTypes.map((v) => (
+                  <option key={v} value={v}>{v}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="preferredDate" className={labelClasses}>
+                Preferred date
+              </label>
+              <input id="preferredDate" name="preferredDate" type="date" className={fieldClasses} />
+            </div>
+
+            <div className="flex flex-col gap-1.5 sm:col-span-2">
+              <label htmlFor="message" className={labelClasses}>
+                Anything else we should know?
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                className={`${fieldClasses} resize-y`}
+                placeholder="Gate code, pets, hard-to-reach areas, hard-water staining, etc."
+              />
+            </div>
+          </div>
+        </details>
 
         <div className="flex items-start gap-2.5 sm:col-span-2">
           <input
