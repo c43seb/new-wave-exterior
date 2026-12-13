@@ -15,7 +15,8 @@ export const serviceMedia: Record<string, { src: string; alt: string; position?:
     alt: "A window screen being rinsed clean, leaning against a limestone wall",
   },
   "pressure-washing": {
-    src: "/images/site/pavers.jpg",
-    alt: "Freshly washed limestone walkway and front steps",
+    src: "/images/site/surface-cleaner-driveway.jpg",
+    alt: "New Wave Exterior running a surface cleaner down a driveway, leaving a clean strip behind",
+    position: "45% 55%",
   },
 };
