@@ -69,20 +69,6 @@ To add a brand-new service, copy an existing object in that file and fill
 in the fields (`whatsIncluded`, `bestFor`, `result`, etc). If it needs an
 icon, add a case to `components/ServiceIcon.tsx`.
 
-## Adding gallery images
-
-The gallery starts empty on purpose — no fake "sample" projects are shown
-as real work. To add real photos:
-
-1. Read `public/images/gallery/README.md` for the folder/naming convention.
-2. Drop `before.jpg` / `after.jpg` into a new folder under
-   `public/images/gallery/<project-slug>/`.
-3. Add an entry to `data/gallery.ts` pointing at those files, with real
-   descriptive alt text.
-
-The Gallery page automatically switches from the empty state to a photo
-grid once `data/gallery.ts` has entries.
-
 ## Adding real reviews
 
 `data/reviews.ts` starts empty. **Do not add fabricated reviews.** Once
@@ -135,8 +121,7 @@ Off by default. Set `NEXT_PUBLIC_GA_ID` to a GA4 Measurement ID
 (`G-XXXXXXX`) to enable it — no script loads and no cookies are set until
 that variable exists. Once enabled, these events fire automatically:
 `quote_form_start`, `quote_form_submit`, `quote_form_error`,
-`phone_click`, `text_click`, `email_click`, `service_view`,
-`gallery_interaction`.
+`phone_click`, `text_click`, `email_click`, `service_view`.
 
 To verify analytics is working: open the site with the GA ID set, open
 your browser's Network tab, and confirm requests to
@@ -201,10 +186,10 @@ app/                route pages, layouts, API route, metadata files
 components/         shared UI (Header, Footer, QuoteForm, etc)
 lib/                config.ts (business info), schema.ts (JSON-LD),
                      quote-schema.ts (form validation), analytics.ts
-data/                services.ts, faqs.ts, gallery.ts, reviews.ts, nav.ts —
+data/                services.ts, faqs.ts, reviews.ts, nav.ts —
                      structured content, edit these instead of hunting
                      through components
-public/             fonts, gallery images, manifest
+public/             fonts, images, manifest
 legacy-artifact/    the original single-file HTML prototype, kept for
                      reference only — not part of the live site
 ```

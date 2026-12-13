@@ -42,11 +42,6 @@ has the exact link and click path so there's no guessing involved.
       repeated words/awkward phrasing programmatically and by hand. Clean.
 - [x] **Placeholder audit** — confirmed no `PLACEHOLDER` text renders on
       any live page (only in code comments and docs, grep-verified).
-- [ ] Add at least a few real before/after photos (see
-      `public/images/gallery/README.md`) before heavily promoting the
-      Gallery page — right now it correctly shows an empty state instead
-      of fake photos, but an empty gallery undersells real work once you
-      have it to show.
 - [ ] Once you have real reviews, add them to `data/reviews.ts` (never
       fabricate these).
 

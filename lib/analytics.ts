@@ -16,8 +16,7 @@ export type AnalyticsEvent =
   | "phone_click"
   | "text_click"
   | "email_click"
-  | "service_view"
-  | "gallery_interaction";
+  | "service_view";
 
 export function trackEvent(
   event: AnalyticsEvent,
