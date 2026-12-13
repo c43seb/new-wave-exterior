@@ -11,8 +11,9 @@ export const serviceMedia: Record<string, { src: string; alt: string; position?:
     position: "50% 40%",
   },
   "screen-cleaning": {
-    src: "/images/site/screen.jpg",
-    alt: "A window screen being rinsed clean, leaning against a limestone wall",
+    src: "/images/site/screen-cleaning-driveway.jpg",
+    alt: "New Wave Exterior scrubbing a removed window screen on a drop cloth, with more screens waiting by the garage",
+    position: "50% 45%",
   },
   "pressure-washing": {
     src: "/images/site/surface-cleaner-driveway.jpg",
