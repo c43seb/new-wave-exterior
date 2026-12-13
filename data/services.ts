@@ -22,9 +22,9 @@ export const services: Service[] = [
     name: "Exterior Window Cleaning",
     enabled: true,
     shortDescription:
-      "Streak-free glass on the outside of every window, hand-cleaned and squeegeed.",
+      "Streak-free glass on the outside of every window, scrubbed and rinsed with pure water on a water-fed pole.",
     whatsIncluded: [
-      "All exterior glass panes washed and squeegeed",
+      "All exterior glass scrubbed and rinsed with purified water — dries spot-free",
       "Frames and sills wiped down",
       "Cobwebs and debris cleared from window tracks",
     ],

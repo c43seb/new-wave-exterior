@@ -15,8 +15,8 @@ for the exact steps to take this live on a real domain.
 - **Zod** for form validation (same schema on client and server)
 - **Resend** (optional) for sending quote-form emails from a serverless
   API route — see "Connect the lead form" below
-- Self-hosted fonts (Big Shoulders Display + Libre Franklin) via
-  `next/font/local`
+- Fonts (Instrument Serif + Inter) self-hosted at build time via
+  `next/font/google`
 - No database — this is a static marketing site with one serverless API
   route for the quote form. Nothing else needs a backend.
 
@@ -100,7 +100,7 @@ To connect it for real:
 
 **Alternative, no-backend options:** if you'd rather not manage an API
 key, you can swap the form's `fetch("/api/quote")` call in
-`components/QuoteForm.tsx` for a direct POST to
+`components/QuoteWizard.tsx` for a direct POST to
 [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com)
 instead — both accept form submissions without a server component. This
 project ships with the Resend/serverless approach because it keeps
@@ -183,7 +183,7 @@ messages app correctly.
 
 ```
 app/                route pages, layouts, API route, metadata files
-components/         shared UI (Header, Footer, QuoteForm, etc)
+components/         shared UI (Header, Footer, HeroWindow, QuoteWizard, etc)
 lib/                config.ts (business info), schema.ts (JSON-LD),
                      quote-schema.ts (form validation), analytics.ts
 data/                services.ts, faqs.ts, reviews.ts, nav.ts —

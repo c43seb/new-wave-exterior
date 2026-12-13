@@ -13,14 +13,14 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0f1d26",
+          background: "#0e1417",
           borderRadius: 14,
         }}
       >
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
           <path
             d="M4 17c4 0 4-9 12-9 4 0 5 3 3 5"
-            stroke="#5fa0e6"
+            stroke="#ece5d8"
             strokeWidth="4.6"
             strokeLinecap="round"
             fill="none"

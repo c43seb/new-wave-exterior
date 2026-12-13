@@ -1,29 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/config";
 import { navLinks } from "@/data/nav";
-import { LinkButton } from "@/components/Button";
+import { Logo } from "@/components/Logo";
 import { trackEvent } from "@/lib/analytics";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the menu on route change / Esc, and lock scroll while it's open.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <Link
-          href="/"
-          className="flex items-baseline gap-1 whitespace-nowrap font-display text-xl font-extrabold uppercase tracking-wide"
-          onClick={() => setOpen(false)}
-        >
-          New Wave <span className="text-accent">Exterior</span>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`mx-auto flex max-w-[1320px] items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 transition-[background,box-shadow,border-color] duration-500 ease-out sm:pl-6 ${
+          scrolled || open
+            ? "border border-line bg-bg-raised/80 shadow-[0_0_0_.5px_rgba(0,0,0,.03),0_10px_30px_-12px_rgba(17,26,30,.25)] backdrop-blur-xl"
+            : "border border-transparent"
+        }`}
+      >
+        <Link href="/" aria-label={`${siteConfig.businessName} — home`} className="py-1">
+          <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -31,9 +58,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-[14.5px] font-medium ${
-                  active ? "text-ink" : "text-ink-soft"
-                } hover:text-ink`}
+                className={`link-grow text-[14px] ${active ? "text-ink" : "text-ink-soft hover:text-ink"}`}
               >
                 {link.label}
               </Link>
@@ -41,64 +66,80 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <LinkButton
+        <div className="flex items-center gap-1.5">
+          <a
             href={siteConfig.phoneHref}
-            variant="ghost"
-            size="sm"
             onClick={() => trackEvent("phone_click", { location: "header" })}
+            className="link-grow mr-3 hidden text-[14px] tabular-nums text-ink-soft hover:text-ink md:inline"
           >
-            Call Now
-          </LinkButton>
-          <LinkButton href="/quote" size="sm">
-            Get a Free Quote
-          </LinkButton>
+            {siteConfig.phone}
+          </a>
+          <Link
+            href="/quote"
+            className="tap-target hidden items-center rounded-full bg-ink px-5 text-[14px] font-medium text-bg transition-colors duration-300 hover:bg-accent-strong sm:inline-flex"
+          >
+            Free quote
+          </Link>
+          <button
+            type="button"
+            className="tap-target inline-flex items-center justify-center rounded-full lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="relative block h-3 w-6" aria-hidden="true">
+              <span
+                className={`absolute left-0 top-0 h-px w-6 bg-ink transition-transform duration-300 ${open ? "translate-y-[6px] rotate-45" : ""}`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-px w-6 bg-ink transition-transform duration-300 ${open ? "-translate-y-[5px] -rotate-45" : ""}`}
+              />
+            </span>
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="tap-target inline-flex items-center justify-center rounded-sm border border-line-strong lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          ) : (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          )}
-        </button>
       </div>
 
       {open ? (
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-line bg-bg-raised px-5 py-4 lg:hidden"
+          className="mx-auto mt-2 max-w-[1320px] rounded-card border border-line bg-bg-raised/95 p-6 shadow-[0_20px_50px_-20px_rgba(17,26,30,.35)] backdrop-blur-xl lg:hidden"
         >
-          <ul className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
+          <ul className="flex flex-col">
+            {[{ label: "Home", href: "/" }, ...navLinks].map((link, i) => (
+              <li key={link.href} className="border-b border-line last:border-0">
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="tap-target flex items-center rounded-sm px-2 text-[15px] font-medium text-ink hover:bg-bg-sunken"
+                  className="flex items-baseline justify-between py-4 font-display text-[30px] leading-none text-ink"
                 >
                   {link.label}
+                  <span className="label text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex flex-col gap-2.5">
-            <LinkButton href={siteConfig.phoneHref} variant="ghost">
-              Call {siteConfig.phone}
-            </LinkButton>
-            <LinkButton href="/quote">Get a Free Quote</LinkButton>
+          <div className="mt-6 grid grid-cols-2 gap-2.5">
+            <a
+              href={siteConfig.phoneHref}
+              className="tap-target flex items-center justify-center rounded-full border border-line-strong text-[14.5px] font-medium"
+            >
+              Call
+            </a>
+            <a
+              href={siteConfig.textHref}
+              className="tap-target flex items-center justify-center rounded-full border border-line-strong text-[14.5px] font-medium"
+            >
+              Text
+            </a>
+            <Link
+              href="/quote"
+              onClick={() => setOpen(false)}
+              className="tap-target col-span-2 flex items-center justify-center rounded-full bg-ink text-[14.5px] font-medium text-bg"
+            >
+              Get a free quote
+            </Link>
           </div>
         </nav>
       ) : null}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/Container";
 import { Eyebrow } from "@/components/SectionHeading";
-import { LinkButton } from "@/components/Button";
+import { LinkButton, ArrowDisc } from "@/components/Button";
 import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -33,15 +33,15 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="pb-8 pt-12 sm:pt-16">
+      <section className="pb-20 pt-32 sm:pb-28 sm:pt-40">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
             <div>
               <Eyebrow>About us</Eyebrow>
-              <h1 className="mt-4 max-w-[22ch] text-[2.2rem] sm:text-[3rem]">
-                A local crew, built around getting the details right.
+              <h1 className="mt-6 max-w-[14ch] text-[clamp(2.8rem,6.4vw,5.6rem)] leading-[0.95] tracking-[-0.03em]">
+                A local crew, <em className="text-ink/50">built on the details.</em>
               </h1>
-              <div className="mt-5 max-w-[65ch] space-y-4 text-[16px] text-ink-soft">
+              <div className="mt-8 max-w-[58ch] space-y-5 text-[16.5px] leading-relaxed text-ink-soft">
                 <p>
                   {siteConfig.businessName} is locally owned and operated, serving{" "}
                   {siteConfig.serviceAreas.join(", ")}, and nearby communities. We&rsquo;re a
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-line">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sheet">
               <Image
                 src="/images/about/water-fed-pole-cleaning.jpg"
                 alt="A New Wave Exterior technician exterior window cleaning with a water-fed pole system reaching a second-story window"
@@ -71,30 +71,36 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-bg-raised py-12 sm:py-16">
+      <section className="rounded-t-sheet bg-night py-24 text-cream sm:py-32">
         <Container>
-          <h2 className="text-[1.7rem]">What we focus on</h2>
-          <div className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2">
-            {values.map((v) => (
-              <div key={v.title}>
-                <h3 className="text-[16px] font-bold">{v.title}</h3>
-                <p className="mt-1.5 text-[14.5px] text-ink-soft">{v.body}</p>
+          <h2 className="text-[clamp(2.4rem,5vw,4.4rem)]">
+            What we <em className="text-cream/50">focus on.</em>
+          </h2>
+          <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-cream/10 bg-cream/10 sm:grid-cols-2">
+            {values.map((v, i) => (
+              <div key={v.title} className="bg-night p-8 sm:p-10">
+                <span className="label text-cream/35">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 text-[30px]">{v.title}</h3>
+                <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-cream/60">{v.body}</p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="py-14 sm:py-16">
+      <section className="py-20 sm:py-28">
         <Container>
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-[1.7rem]">Want to see if we&rsquo;re a fit?</h2>
+              <h2 className="text-[clamp(2rem,4vw,3.2rem)]">Want to see if we&rsquo;re a fit?</h2>
               <p className="mt-1.5 text-[15px] text-ink-soft">
                 Reach out and tell us what you need — we&rsquo;ll follow up {siteConfig.responseTime}.
               </p>
             </div>
-            <LinkButton href="/quote">Get a Free Quote</LinkButton>
+            <LinkButton href="/quote" size="lg">
+              Get a free quote
+              <ArrowDisc />
+            </LinkButton>
           </div>
         </Container>
       </section>

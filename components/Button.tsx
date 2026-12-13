@@ -1,23 +1,43 @@
 import Link from "next/link";
 import { ReactNode, ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "ghost";
-type Size = "md" | "sm";
+type Variant = "primary" | "ghost" | "light" | "glass";
+type Size = "md" | "sm" | "lg";
 
 const base =
-  "tap-target inline-flex items-center justify-center gap-2 rounded-sm font-body font-semibold leading-none whitespace-nowrap transition-[background,border-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none";
+  "group/btn tap-target inline-flex items-center justify-center gap-2.5 rounded-full font-body font-medium leading-none whitespace-nowrap transition-[background,border-color,color,transform,box-shadow] duration-300 ease-out active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-white border border-accent hover:bg-accent-strong hover:border-accent-strong",
+    "bg-ink text-bg border border-ink hover:bg-accent-strong hover:border-accent-strong shadow-[0_1px_2px_rgba(17,26,30,.12),0_8px_20px_-8px_rgba(17,26,30,.45)]",
   ghost:
-    "bg-transparent text-ink border border-line-strong hover:border-ink-faint hover:bg-bg-sunken",
+    "bg-transparent text-ink border border-line-strong hover:border-ink hover:bg-bg-raised",
+  light: "bg-cream text-night border border-cream hover:bg-white hover:border-white",
+  glass:
+    "bg-white/10 text-white border border-white/25 backdrop-blur-md hover:bg-white/20",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-[22px] py-[13px] text-[15px]",
-  sm: "px-4 py-[9px] text-[13.5px]",
+  sm: "px-4 py-[10px] text-[13.5px]",
+  md: "px-6 py-[14px] text-[14.5px]",
+  lg: "pl-7 pr-2 py-2 text-[15px] min-h-[56px]",
 };
+
+/** Arrow in a small disc that nudges on hover. */
+export function ArrowDisc({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover/btn:-rotate-45 ${
+        inverse ? "bg-ink text-bg" : "bg-bg text-ink"
+      }`}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </span>
+  );
+}
 
 type LinkButtonProps = {
   children: ReactNode;

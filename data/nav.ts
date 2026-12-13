@@ -5,8 +5,9 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   { label: "Services", href: "/services" },
+  { label: "How it works", href: "/#process" },
   { label: "About", href: "/about" },
-  { label: "Get a Quote", href: "/quote" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const footerLinks: NavLink[] = [

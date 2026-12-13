@@ -1,8 +1,13 @@
 import { ReactNode } from "react";
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+export function Eyebrow({ children, tone = "ink" }: { children: ReactNode; tone?: "ink" | "cream" }) {
   return (
-    <p className="flex items-center gap-2.5 font-body text-[12.5px] font-semibold uppercase tracking-[0.13em] text-accent-strong before:block before:h-px before:w-[22px] before:bg-accent-strong">
+    <p
+      className={`label flex items-center gap-3 ${
+        tone === "cream" ? "text-cream/60" : "text-ink-faint"
+      }`}
+    >
+      <span aria-hidden="true" className={`block h-px w-8 ${tone === "cream" ? "bg-cream/40" : "bg-ink/30"}`} />
       {children}
     </p>
   );
@@ -12,18 +17,24 @@ export function SectionHeading({
   eyebrow,
   title,
   note,
+  tone = "ink",
 }: {
   eyebrow: string;
   title: ReactNode;
   note?: ReactNode;
+  tone?: "ink" | "cream";
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-6 sm:mb-12">
+    <div data-reveal className="mb-12 grid gap-6 sm:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="mt-3 text-[1.9rem] sm:text-[2.7rem]">{title}</h2>
+        <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+        <h2 className="mt-5 text-[clamp(2.4rem,5.4vw,4.6rem)]">{title}</h2>
       </div>
-      {note ? <p className="max-w-[36ch] text-[15px] text-ink-soft">{note}</p> : null}
+      {note ? (
+        <p className={`max-w-[34ch] text-[15.5px] leading-relaxed ${tone === "cream" ? "text-cream/65" : "text-ink-soft"}`}>
+          {note}
+        </p>
+      ) : null}
     </div>
   );
 }

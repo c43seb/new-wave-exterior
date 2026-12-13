@@ -1,40 +1,71 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 
+/** Floating bottom pill on phones: call, text, or start a quote — always one tap away. */
 export function StickyMobileBar() {
+  const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setHidden(false);
+  }
+
+  // Step aside while the on-page quote wizard is on screen.
+  useEffect(() => {
+    const target = document.getElementById("quote-start");
+    if (!target) return;
+    const io = new IntersectionObserver(([entry]) => setHidden(!!entry?.isIntersecting), {
+      threshold: 0.15,
+    });
+    io.observe(target);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  if (pathname === "/quote") return null;
+
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg-raised/95 backdrop-blur-md lg:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      className={`fixed inset-x-3 z-40 transition-[transform,opacity] duration-500 ease-out lg:hidden ${
+        hidden ? "pointer-events-none translate-y-[140%] opacity-0" : ""
+      }`}
+      style={{ bottom: "max(12px, env(safe-area-inset-bottom))" }}
     >
-      <a
-        href={siteConfig.phoneHref}
-        onClick={() => trackEvent("phone_click", { location: "sticky_bar" })}
-        className="tap-target flex flex-1 items-center justify-center gap-2 py-3 text-[14.5px] font-semibold text-ink border-r border-line"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5a2 2 0 0 1 2-2z" />
-        </svg>
-        Call
-      </a>
-      <a
-        href={siteConfig.textHref}
-        onClick={() => trackEvent("text_click", { location: "sticky_bar" })}
-        className="tap-target flex flex-1 items-center justify-center gap-2 py-3 text-[14.5px] font-semibold text-ink border-r border-line"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M4 5h16v11H8l-4 4V5z" />
-        </svg>
-        Text
-      </a>
-      <a
-        href="/quote"
-        className="tap-target flex flex-1 items-center justify-center gap-2 bg-accent py-3 text-[14.5px] font-semibold text-white"
-      >
-        Get a Quote
-      </a>
+      <div className="flex items-center gap-1 rounded-full border border-line bg-bg-raised/90 p-1.5 shadow-[0_12px_32px_-10px_rgba(17,26,30,.4)] backdrop-blur-xl">
+        <a
+          href={siteConfig.phoneHref}
+          onClick={() => trackEvent("phone_click", { location: "sticky_bar" })}
+          aria-label={`Call ${siteConfig.phone}`}
+          className="tap-target flex items-center justify-center gap-2 rounded-full px-4 text-[14px] font-medium text-ink"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5a2 2 0 0 1 2-2z" />
+          </svg>
+          Call
+        </a>
+        <a
+          href={siteConfig.textHref}
+          onClick={() => trackEvent("text_click", { location: "sticky_bar" })}
+          aria-label={`Text ${siteConfig.textNumber}`}
+          className="tap-target flex items-center justify-center gap-2 rounded-full px-4 text-[14px] font-medium text-ink"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <path d="M4 5h16v11H8l-4 4V5z" />
+          </svg>
+          Text
+        </a>
+        <Link
+          href="/quote"
+          className="tap-target ml-auto flex flex-1 items-center justify-center rounded-full bg-ink px-5 text-[14px] font-medium text-bg"
+        >
+          Free quote
+        </Link>
+      </div>
     </div>
   );
 }

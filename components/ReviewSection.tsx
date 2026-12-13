@@ -35,12 +35,12 @@ export function ReviewSection() {
   // Reviews exist — show them plus a "read more" link to the profile.
   if (hasReviews) {
     return (
-      <section className="border-t border-line py-14 sm:py-20">
+      <section className="border-t border-line py-24 sm:py-32">
         <Container>
           <SectionHeading eyebrow="What homeowners say" title="Reviews" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r) => (
-              <figure key={r.name} className="rounded-card border border-line bg-bg-raised p-6">
+              <figure key={r.name} className="rounded-card border border-line bg-bg-raised p-7">
                 <div className="mb-2 text-sun" aria-hidden="true">
                   {"★".repeat(r.rating)}
                   {"☆".repeat(5 - r.rating)}
@@ -72,18 +72,21 @@ export function ReviewSection() {
   // No reviews yet, but a real review link exists — invite the first ones
   // instead of showing nothing (or, worse, a fabricated testimonial).
   return (
-    <section className="border-t border-line py-14 sm:py-20">
+    <section className="border-t border-line py-24 sm:py-32">
       <Container>
-        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div data-reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <Eyebrow>Just getting started</Eyebrow>
-            <h2 className="mt-3 text-[1.9rem] sm:text-[2.4rem]">Be one of our first reviews</h2>
-            <p className="mt-2 max-w-[52ch] text-[15px] text-ink-soft">
-              {`We’re building our reputation in ${siteConfig.serviceAreas[0]} one job at a time. If we’ve cleaned your windows, a quick review helps other homeowners find us.`}
+            <Eyebrow>Reviews</Eyebrow>
+            <h2 className="mt-5 max-w-[16ch] text-[clamp(2.4rem,4.6vw,4rem)]">
+              Be one of our <em className="text-ink/50">first reviews.</em>
+            </h2>
+            <p className="mt-5 max-w-[50ch] text-[15.5px] leading-relaxed text-ink-soft">
+              {`We're building our name in ${siteConfig.serviceAreas[0]} one home at a time. If we've cleaned your windows, a quick Google review helps your neighbors find us.`}
             </p>
           </div>
-          <LinkButton href={siteConfig.reviewUrl} external>
-            Leave a Google Review
+          <LinkButton href={siteConfig.reviewUrl} external variant="ghost">
+            <span aria-hidden="true" className="tracking-[0.2em] text-ink">★★★★★</span>
+            Leave a Google review
           </LinkButton>
         </div>
       </Container>

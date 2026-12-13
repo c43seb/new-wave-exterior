@@ -1,25 +1,17 @@
-import localFont from "next/font/local";
+import { Instrument_Serif, Inter } from "next/font/google";
 
-export const displayFont = localFont({
-  src: "../public/fonts/big-shoulders.woff2",
+// Editorial serif for display type (with italic accents) + a calm grotesk
+// for everything else. next/font self-hosts both at build time.
+export const displayFont = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-display",
-  weight: "600 900",
   display: "swap",
 });
 
-export const bodyFont = localFont({
-  src: [
-    {
-      path: "../public/fonts/libre-franklin.woff2",
-      weight: "300 800",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/libre-franklin-italic.woff2",
-      weight: "400 600",
-      style: "italic",
-    },
-  ],
+export const bodyFont = Inter({
+  subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
