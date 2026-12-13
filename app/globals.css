@@ -224,11 +224,11 @@ summary::-webkit-details-marker {
 }
 /* The two phone photos were framed a touch differently; nudge "after" so
    the window frame lines up with "before". */
+/* Before and after are pixel-aligned, so the after layer sits exactly on top. */
 .hero-after-align {
   position: absolute;
-  inset: -4%;
+  inset: 0;
   display: block;
-  transform: translate(3.4cqw, -2.1cqw);
 }
 
 /* Water-fed pole: brush head rides the split, pole exits bottom-right. */

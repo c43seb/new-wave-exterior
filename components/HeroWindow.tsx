@@ -14,7 +14,7 @@ const OPEN_DONE_MS = 2150;
 /**
  * Signature hero: "See [window] clearly."
  * A hairline between the words opens into a window (CSS keyframes, so it
- * plays before hydration). Inside is a REAL before/after from a Lakeway job:
+ * plays before hydration). Inside is a pixel-aligned before/after of one window:
  * a water-fed pole brush scrubs across revealing the clean glass, then
  * parks in the middle as a handle the visitor can drag to compare.
  * Reduced motion: no sweep, the comparison simply rests at 50%.
@@ -169,24 +169,24 @@ export function HeroWindow() {
               {/* BEFORE (full) */}
               <span className="hero-layer">
                 <Image
-                  src="/images/before-after/before.jpg"
+                  src="/images/before-after/window-before.jpg"
                   alt=""
                   fill
                   priority
                   sizes="(max-width: 720px) 92vw, 42vw"
-                  className="object-cover object-[50%_60%]"
+                  className="object-cover object-[50%_45%]"
                 />
               </span>
               {/* AFTER, revealed left of the brush (the pole leaves clean, rinsed glass behind it) */}
               <span className="hero-layer hero-after">
                 <span className="hero-after-align">
                   <Image
-                    src="/images/before-after/after.jpg"
+                    src="/images/before-after/window-after.jpg"
                     alt=""
                     fill
                     priority
                     sizes="(max-width: 720px) 92vw, 42vw"
-                    className="object-cover object-[50%_60%]"
+                    className="object-cover object-[50%_45%]"
                   />
                 </span>
               </span>
@@ -233,8 +233,8 @@ export function HeroWindow() {
 
         {/* Keyboard / screen-reader control for the comparison */}
         <label htmlFor="hero-compare" className="sr-only">
-          Before and after comparison of a real window we cleaned in Lakeway. Slide to reveal more
-          of the cleaned glass.
+          Before and after comparison of a dirty window and the same window cleaned. Slide to reveal
+          more of the clean glass.
         </label>
         <input
           id="hero-compare"
@@ -253,7 +253,7 @@ export function HeroWindow() {
           className="hero-fade mt-3 text-[12.5px] text-ink-faint sm:mt-4"
           style={{ animationDelay: "1.6s" }}
         >
-          A real Lakeway job &mdash; drag the pole to scrub
+          Drag the pole to scrub the glass
         </p>
 
         <p
