@@ -36,7 +36,7 @@ export function StickyMobileBar() {
       }`}
       style={{ bottom: "max(12px, env(safe-area-inset-bottom))" }}
     >
-      <div className="flex items-center gap-1 rounded-full border border-line bg-bg-raised/90 p-1.5 shadow-[0_12px_32px_-10px_rgba(17,26,30,.4)] backdrop-blur-xl">
+      <div className="flex items-center gap-1 rounded-full border border-line bg-[#071a2d]/85 p-1.5 shadow-[0_12px_32px_-10px_rgba(0,0,0,.6)] backdrop-blur-xl">
         <a
           href={siteConfig.phoneHref}
           onClick={() => trackEvent("phone_click", { location: "sticky_bar" })}
@@ -61,7 +61,7 @@ export function StickyMobileBar() {
         </a>
         <Link
           href="/quote"
-          className="tap-target ml-auto flex flex-1 items-center justify-center rounded-full bg-ink px-5 text-[14px] font-medium text-bg"
+          className="tap-target ml-auto flex flex-1 items-center justify-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-5 text-[14px] font-medium text-white"
         >
           Free quote
         </Link>

@@ -39,7 +39,7 @@ export default function AboutPage() {
             <div>
               <Eyebrow>About us</Eyebrow>
               <h1 className="mt-6 max-w-[14ch] text-[clamp(2.8rem,6.4vw,5.6rem)] leading-[0.95] tracking-[-0.03em]">
-                A local crew, <em className="text-ink/50">built on the details.</em>
+                A local crew, <em className="text-wave">built on the details.</em>
               </h1>
               <div className="mt-8 max-w-[58ch] space-y-5 text-[16.5px] leading-relaxed text-ink-soft">
                 <p>
@@ -71,14 +71,14 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="rounded-t-sheet bg-night py-24 text-cream sm:py-32">
+      <section className="ocean-band rounded-t-sheet py-24 text-cream sm:py-32">
         <Container>
           <h2 className="text-[clamp(2.4rem,5vw,4.4rem)]">
             What we <em className="text-cream/50">focus on.</em>
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-cream/10 bg-cream/10 sm:grid-cols-2">
             {values.map((v, i) => (
-              <div key={v.title} className="bg-night p-8 sm:p-10">
+              <div key={v.title} className="bg-[#0a2744]/80 p-8 sm:p-10">
                 <span className="label text-cream/35">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-5 text-[30px]">{v.title}</h3>
                 <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-cream/60">{v.body}</p>

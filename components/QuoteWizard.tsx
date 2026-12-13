@@ -40,7 +40,7 @@ function Chip({
       onClick={onClick}
       className={`tap-target rounded-full border px-4 text-[14px] transition-[background,border-color,color] duration-200 ${
         selected
-          ? "border-ink bg-ink text-bg"
+          ? "border-accent bg-accent/15 text-ink shadow-[0_0_0_1px_rgba(59,156,255,.45),0_10px_26px_-14px_rgba(59,156,255,.9)]"
           : "border-line-strong bg-bg-raised text-ink hover:border-ink"
       }`}
     >
@@ -50,7 +50,7 @@ function Chip({
 }
 
 const inputClasses =
-  "tap-target w-full rounded-2xl border border-line-strong bg-bg-raised px-4 py-3.5 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-faint focus:border-ink focus:shadow-[0_0_0_4px_rgba(17,26,30,.06)] focus-visible:outline-none aria-[invalid=true]:border-sun";
+  "tap-target w-full rounded-2xl border border-line-strong bg-[#04101c]/70 px-4 py-3.5 text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-faint focus:border-accent focus:shadow-[0_0_0_4px_rgba(59,156,255,.22)] focus-visible:outline-none aria-[invalid=true]:border-sun";
 
 export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page"; id?: string }) {
   const [step, setStep] = useState(0);
@@ -197,15 +197,15 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
 
   const shell =
     variant === "card"
-      ? "rounded-card border border-line bg-bg-raised/80 p-5 shadow-[0_0_0_.5px_rgba(0,0,0,.03),0_30px_80px_-40px_rgba(17,26,30,.45)] backdrop-blur sm:p-9"
-      : "rounded-card border border-line bg-bg-raised p-5 sm:p-10";
+      ? "glass-card rounded-card p-5 sm:p-9"
+      : "glass-card rounded-card p-5 sm:p-10";
 
   if (status === "success") {
     const first = name.trim().split(/\s+/)[0];
     return (
       <div ref={rootRef} className={shell} role="status" aria-live="polite">
         <div className="quote-step flex flex-col items-start">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-bg">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] text-white">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path className="quote-check" d="M5 12.5l4.5 4.5L19 7.5" />
             </svg>
@@ -220,7 +220,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
             <a
               href={siteConfig.phoneHref}
               onClick={() => trackEvent("phone_click", { location: "quote_success" })}
-              className="tap-target inline-flex items-center rounded-full bg-ink px-6 text-[14.5px] font-medium text-bg"
+              className="tap-target inline-flex items-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-6 text-[14.5px] font-medium text-white"
             >
               Call {siteConfig.phone}
             </a>
@@ -249,7 +249,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
             <span
               key={s}
               className={`h-1 rounded-full transition-all duration-500 ease-out ${
-                i <= step ? "w-8 bg-ink" : "w-4 bg-ink/15"
+                i <= step ? "w-8 bg-accent shadow-[0_0_10px_rgba(59,156,255,.8)]" : "w-4 bg-ink/15"
               }`}
             />
           ))}
@@ -286,7 +286,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
                     onClick={() => toggleService(s.slug)}
                     className={`group relative flex min-h-[112px] flex-col justify-between rounded-2xl border p-4 text-left transition-[background,border-color,color,transform] duration-200 active:scale-[0.98] ${
                       on
-                        ? "border-ink bg-ink text-bg"
+                        ? "border-accent bg-accent/15 text-ink shadow-[0_0_0_1px_rgba(59,156,255,.45),0_10px_26px_-14px_rgba(59,156,255,.9)]"
                         : "border-line-strong bg-bg-raised text-ink hover:border-ink"
                     }`}
                   >
@@ -316,7 +316,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
               onClick={() => toggleService(NOT_SURE)}
               className={`tap-target mt-2.5 w-full rounded-2xl border border-dashed px-4 text-[14px] transition-colors ${
                 services.includes(NOT_SURE)
-                  ? "border-ink bg-ink text-bg"
+                  ? "border-accent bg-accent/15 text-ink shadow-[0_0_0_1px_rgba(59,156,255,.45),0_10px_26px_-14px_rgba(59,156,255,.9)]"
                   : "border-line-strong text-ink-soft hover:border-ink hover:text-ink"
               }`}
             >
@@ -331,7 +331,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
                 type="button"
                 disabled={!services.length}
                 onClick={() => go(1)}
-                className="tap-target inline-flex items-center gap-2 rounded-full bg-ink px-7 text-[14.5px] font-medium text-bg transition-[background,opacity] duration-200 hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-30"
+                className="tap-target inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-7 text-[14.5px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-30"
               >
                 Continue
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -402,7 +402,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
               <button
                 type="button"
                 onClick={() => go(2)}
-                className="tap-target inline-flex items-center gap-2 rounded-full bg-ink px-7 text-[14.5px] font-medium text-bg transition-colors duration-200 hover:bg-accent-strong"
+                className="tap-target inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-7 text-[14.5px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-110"
               >
                 {windowCount || windowSide || message ? "Continue" : "Skip for now"}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -523,7 +523,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group/btn tap-target inline-flex items-center justify-center gap-3 rounded-full bg-ink py-1.5 pl-7 pr-1.5 text-[15px] font-medium text-bg transition-colors duration-200 hover:bg-accent-strong disabled:opacity-60"
+                className="group/btn tap-target inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] py-1.5 pl-7 pr-1.5 text-[15px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-110 disabled:opacity-60"
               >
                 {status === "submitting" ? "Sending…" : "Get my free quote"}
                 <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bg text-ink transition-transform duration-300 group-hover/btn:-rotate-45">

@@ -18,7 +18,7 @@ export default function QuotePage() {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <Eyebrow>Free quote</Eyebrow>
             <h1 className="mt-5 text-[clamp(2.8rem,6vw,5rem)] leading-[0.95]">
-              Clean glass, <em className="text-ink/50">in under a minute.</em>
+              Clean glass, <em className="text-wave">in under a minute.</em>
             </h1>
             <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-ink-soft">
               {`Tap what you need, add your number, done. We'll reply ${siteConfig.responseTime} with a price and a few open dates. Nothing is billed for a quote.`}

@@ -11,7 +11,7 @@ export function Logo({ tone = "ink" }: { tone?: "ink" | "cream" }) {
         width={40}
         height={40}
         priority
-        className="h-10 w-10 shrink-0 rounded-full bg-black ring-1 ring-black/10"
+        className="h-10 w-10 shrink-0 rounded-full bg-black ring-1 ring-[#7cc4ff]/35 shadow-[0_0_18px_-4px_rgba(59,156,255,.6)]"
       />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[22px] tracking-[-0.02em]">New Wave</span>

@@ -26,7 +26,7 @@ export default function ServicesPage() {
           <div data-reveal>
             <Eyebrow>Services</Eyebrow>
             <h1 className="mt-6 max-w-[14ch] text-[clamp(3rem,8vw,7rem)] leading-[0.92] tracking-[-0.035em]">
-              Everything outside, <em className="text-ink/50">made clear.</em>
+              Everything outside, <em className="text-wave">made clear.</em>
             </h1>
             <p className="mt-7 max-w-[46ch] text-[17px] leading-relaxed text-ink-soft">
               Book one service or bundle a few &mdash; the quote takes under a minute and covers
@@ -139,7 +139,7 @@ export default function ServicesPage() {
 
       <section className="pb-24">
         <Container>
-          <div className="flex flex-col items-start gap-6 rounded-sheet bg-night px-8 py-14 text-cream sm:flex-row sm:items-center sm:justify-between sm:px-14">
+          <div className="flex flex-col items-start gap-6 ocean-band rounded-sheet px-8 py-14 text-cream sm:flex-row sm:items-center sm:justify-between sm:px-14">
             <h2 className="text-[clamp(2rem,4vw,3.2rem)]">
               Not sure what you need? <em className="text-cream/55">We&rsquo;ll advise.</em>
             </h2>

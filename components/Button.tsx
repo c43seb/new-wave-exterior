@@ -9,10 +9,10 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-ink text-bg border border-ink hover:bg-accent-strong hover:border-accent-strong shadow-[0_1px_2px_rgba(17,26,30,.12),0_8px_20px_-8px_rgba(17,26,30,.45)]",
+    "bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] text-white border border-[#6bb8ff]/60 hover:from-[#5cb4ff] hover:to-[#2a82f0] shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_10px_30px_-8px_rgba(59,156,255,.7)]",
   ghost:
-    "bg-transparent text-ink border border-line-strong hover:border-ink hover:bg-bg-raised",
-  light: "bg-cream text-night border border-cream hover:bg-white hover:border-white",
+    "bg-white/[0.03] text-ink border border-line-strong hover:border-accent hover:bg-accent/10",
+  light: "bg-cream text-[#061423] border border-cream hover:bg-white hover:border-white shadow-[0_10px_30px_-10px_rgba(190,225,255,.5)]",
   glass:
     "bg-white/10 text-white border border-white/25 backdrop-blur-md hover:bg-white/20",
 };
@@ -29,7 +29,7 @@ export function ArrowDisc({ inverse = false }: { inverse?: boolean }) {
     <span
       aria-hidden="true"
       className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover/btn:-rotate-45 ${
-        inverse ? "bg-ink text-bg" : "bg-bg text-ink"
+        inverse ? "bg-[#061423] text-white" : "bg-white text-[#0b3a6b]"
       }`}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

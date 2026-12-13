@@ -42,7 +42,7 @@ export function Header() {
       <div
         className={`mx-auto flex max-w-[1320px] items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 transition-[background,box-shadow,border-color] duration-500 ease-out sm:pl-6 ${
           scrolled || open
-            ? "border border-line bg-bg-raised/80 shadow-[0_0_0_.5px_rgba(0,0,0,.03),0_10px_30px_-12px_rgba(17,26,30,.25)] backdrop-blur-xl"
+            ? "border border-line bg-[#071a2d]/70 shadow-[inset_0_1px_0_rgba(255,255,255,.05),0_14px_40px_-14px_rgba(0,0,0,.8)] backdrop-blur-xl"
             : "border border-transparent"
         }`}
       >
@@ -76,7 +76,7 @@ export function Header() {
           </a>
           <Link
             href="/quote"
-            className="tap-target hidden items-center rounded-full bg-ink px-5 text-[14px] font-medium text-bg transition-colors duration-300 hover:bg-accent-strong sm:inline-flex"
+            className="tap-target hidden items-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] px-5 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_8px_24px_-8px_rgba(59,156,255,.8)] transition-[filter] duration-300 hover:brightness-110 sm:inline-flex"
           >
             Free quote
           </Link>
@@ -104,7 +104,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="mx-auto mt-2 max-w-[1320px] rounded-card border border-line bg-bg-raised/95 p-6 shadow-[0_20px_50px_-20px_rgba(17,26,30,.35)] backdrop-blur-xl lg:hidden"
+          className="mx-auto mt-2 max-w-[1320px] rounded-card border border-line bg-[#071a2d]/95 p-6 shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)] backdrop-blur-xl lg:hidden"
         >
           <ul className="flex flex-col">
             {[{ label: "Home", href: "/" }, ...navLinks].map((link, i) => (
@@ -136,7 +136,7 @@ export function Header() {
             <Link
               href="/quote"
               onClick={() => setOpen(false)}
-              className="tap-target col-span-2 flex items-center justify-center rounded-full bg-ink text-[14.5px] font-medium text-bg"
+              className="tap-target col-span-2 flex items-center justify-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] text-[14.5px] font-medium text-white"
             >
               Get a free quote
             </Link>

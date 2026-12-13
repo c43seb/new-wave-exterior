@@ -14,7 +14,7 @@ export function FAQAccordion() {
             <span className="flex-1 text-[17px] font-medium leading-snug text-ink sm:text-[19px]">{faq.question}</span>
             <span
               aria-hidden="true"
-              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-open:border-ink group-open:bg-ink group-open:text-bg"
+              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-open:border-accent group-open:bg-accent group-open:text-white"
             >
               <span className="absolute h-px w-3.5 bg-current" />
               <span className="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90" />

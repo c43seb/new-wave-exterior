@@ -121,30 +121,10 @@ export function HeroWindow() {
       className="hero relative flex min-h-[100svh] flex-col items-center overflow-hidden px-5 pb-28 pt-[100px] sm:px-10 lg:pb-10 lg:pt-[92px]"
       aria-labelledby="hero-title"
     >
-      {/* Soft paper light lines behind the type */}
-      <svg
-        aria-hidden="true"
-        className="hero-lines pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
-      >
-        {[
-          [-80, 780, 520, 560, 980, 300, 1540, 120],
-          [-80, 840, 600, 640, 1040, 380, 1540, 200],
-          [-80, 700, 420, 520, 900, 220, 1540, 40],
-          [-80, 900, 680, 700, 1120, 460, 1540, 300],
-          [-80, 620, 360, 440, 820, 160, 1540, -20],
-        ].map(([a, b, c, d, e, f, g, h], i) => (
-          <path
-            key={i}
-            d={`M${a} ${b} C ${c} ${d}, ${e} ${f}, ${g} ${h}`}
-            fill="none"
-            stroke="white"
-            strokeWidth={1.2 + (i % 3) * 0.9}
-            opacity={0.55 + (i % 2) * 0.25}
-          />
-        ))}
-      </svg>
+      {/* Glowing ocean wave behind the type (tinted in CSS) */}
+      <div aria-hidden="true" className="hero-wave">
+        <video src="/videos/wave.mp4" autoPlay muted loop playsInline preload="auto" />
+      </div>
 
       <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center">
         <p className="hero-fade label mb-6 text-ink-faint sm:mb-7" style={{ animationDelay: "1.1s" }}>
@@ -228,7 +208,7 @@ export function HeroWindow() {
             </span>
             <span className="hero-hairline" />
           </span>
-          <span className="hero-word italic text-ink/55">clearly.</span>
+          <span className="hero-word text-wave italic">clearly.</span>
         </h1>
 
         {/* Keyboard / screen-reader control for the comparison */}
@@ -267,7 +247,7 @@ export function HeroWindow() {
 
         <form
           onSubmit={onSubmit}
-          className="hero-fade mt-6 flex w-full max-w-[30rem] items-center rounded-full border border-line-strong bg-bg-raised/90 p-1.5 pl-5 shadow-[0_0_0_.5px_rgba(0,0,0,.04),0_14px_40px_-16px_rgba(17,26,30,.35)] backdrop-blur focus-within:border-ink sm:mt-7"
+          className="hero-fade mt-6 flex w-full max-w-[30rem] items-center rounded-full border border-line-strong bg-[#071a2d]/70 p-1.5 pl-5 shadow-[inset_0_1px_0_rgba(255,255,255,.06),0_20px_50px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl focus-within:border-accent sm:mt-7"
           style={{ animationDelay: "1.4s" }}
         >
           <label htmlFor="hero-address" className="sr-only">
@@ -283,7 +263,7 @@ export function HeroWindow() {
           />
           <button
             type="submit"
-            className="group/btn tap-target inline-flex shrink-0 items-center gap-3 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-[14px] font-medium text-bg transition-colors duration-300 hover:bg-accent-strong"
+            className="group/btn tap-target inline-flex shrink-0 items-center gap-3 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] py-1.5 pl-5 pr-1.5 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.9)] transition-[filter] duration-300 hover:brightness-110"
           >
             <span className="hidden xs:inline">Get my free quote</span>
             <span className="xs:hidden">Get quote</span>
@@ -298,7 +278,7 @@ export function HeroWindow() {
       {/* Bottom bar (desktop) */}
       <div className="hero-rise relative z-10 mt-8 hidden w-full max-w-[1320px] items-center gap-6 text-[13px] text-ink-soft lg:flex">
         <p className="flex items-center gap-2">
-          <span className="inline-flex h-2 w-2 rounded-full bg-accent" />
+          <span className="inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(59,156,255,.2),0_0_12px_rgba(59,156,255,.9)]" />
           Booking now &middot; Open daily 8&ndash;5
         </p>
         <span className="hero-rule h-px flex-1 bg-ink/20" />

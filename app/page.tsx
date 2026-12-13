@@ -50,17 +50,18 @@ export default function HomePage() {
       <HeroWindow />
 
       {/* Statement */}
-      <section className="py-28 sm:py-40">
-        <Container>
+      <section className="relative overflow-hidden py-28 sm:py-40">
+        <div aria-hidden="true" className="glow -right-40 top-10 h-[560px] w-[560px] opacity-60" />
+        <Container className="relative">
           <Eyebrow>Why it matters</Eyebrow>
           <WordFill
             className="mt-8 max-w-[22ch] font-display text-[clamp(2.3rem,5.6vw,5rem)] leading-[1.02] tracking-[-0.025em]"
             text="You stop noticing your windows after a while. Then they're clean — and you notice everything."
           />
-          <dl data-stagger className="mt-20 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <dl data-stagger className="mt-20 grid gap-px overflow-hidden rounded-card border border-line bg-line shadow-[0_30px_60px_-40px_rgba(0,0,0,.8)] sm:grid-cols-2 lg:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.k} className="bg-bg p-6 sm:p-7">
-                <dt className="label text-ink-faint">{f.k}</dt>
+              <div key={f.k} className="bg-[#081b2e] p-6 sm:p-7">
+                <dt className="label text-accent">{f.k}</dt>
                 <dd className="mt-3 text-[15.5px] leading-snug text-ink">{f.v}</dd>
               </div>
             ))}
@@ -69,13 +70,14 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="pb-28 sm:pb-40">
-        <Container>
+      <section id="services" className="relative overflow-x-clip pb-28 sm:pb-40">
+        <div aria-hidden="true" className="glow -left-48 top-1/3 h-[600px] w-[600px] opacity-40" />
+        <Container className="relative">
           <SectionHeading
             eyebrow="What we do"
             title={
               <>
-                Four services, <em className="text-ink/50">one visit.</em>
+                Four services, <em className="text-wave">one visit.</em>
               </>
             }
             note="Book one or bundle them — pick everything you need in the quote and we'll handle it in a single trip."
@@ -91,7 +93,7 @@ export default function HomePage() {
             eyebrow="On the job"
             title={
               <>
-                See us <em className="text-ink/50">at work.</em>
+                See us <em className="text-wave">at work.</em>
               </>
             }
             note="Real footage from real homes — not stock video."
@@ -103,7 +105,7 @@ export default function HomePage() {
       {/* Process — dark sheet */}
       <section
         id="process"
-        className="relative z-10 scroll-mt-20 rounded-t-sheet bg-night py-28 text-cream sm:py-36"
+        className="ocean-band relative z-10 scroll-mt-20 overflow-hidden rounded-t-sheet py-28 text-cream sm:py-36"
       >
         <Container>
           <SectionHeading
@@ -111,13 +113,13 @@ export default function HomePage() {
             eyebrow="How it works"
             title={
               <>
-                Clean windows in <em className="text-cream/50">three easy steps.</em>
+                Clean windows in <em className="text-[#9fd8ff]">three easy steps.</em>
               </>
             }
           />
           <ol data-stagger className="grid gap-12 md:grid-cols-3 md:gap-8">
             {processSteps.map((step, i) => (
-              <li key={step.title} className="border-t border-cream/15 pt-7">
+              <li key={step.title} className="glass-card rounded-card p-7 sm:p-8">
                 <span className="block font-display text-[clamp(4.5rem,8vw,7rem)] leading-[0.8] tracking-[-0.04em] text-cream/20">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -132,14 +134,16 @@ export default function HomePage() {
       {/* Quote — the one thing this page is for */}
       <section
         id="quote"
-        className="relative z-20 -mt-10 scroll-mt-16 rounded-t-sheet bg-bg py-24 sm:py-32"
+        className="relative z-20 -mt-10 scroll-mt-16 overflow-hidden rounded-t-sheet bg-bg py-24 sm:py-32"
       >
-        <Container>
+        <div aria-hidden="true" className="glow -left-40 top-20 h-[520px] w-[520px] opacity-70" />
+        <div aria-hidden="true" className="glow -right-32 bottom-0 h-[420px] w-[420px] opacity-50" />
+        <Container className="relative">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div data-reveal className="lg:sticky lg:top-32 lg:self-start">
               <Eyebrow>Free quote</Eyebrow>
               <h2 className="mt-5 text-[clamp(2.6rem,5.4vw,4.6rem)]">
-                Your price, <em className="text-ink/50">without the back-and-forth.</em>
+                Your price, <em className="text-wave">without the back-and-forth.</em>
               </h2>
               <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-ink-soft">
                 {`Three quick taps and your number. We'll reply ${siteConfig.responseTime} with a price and a few open dates — no obligation, no pressure.`}
@@ -203,7 +207,7 @@ export default function HomePage() {
           </div>
           <ul data-stagger className="mt-4 grid gap-4 md:grid-cols-3">
             {reasons.map((r, i) => (
-              <li key={r.title} className="rounded-card border border-line bg-bg-raised p-7">
+              <li key={r.title} className="glass-card rounded-card p-7">
                 <span className="label text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-4 font-display text-[28px] leading-[1.05]">{r.title}</p>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-ink-soft">{r.body}</p>
@@ -224,7 +228,7 @@ export default function HomePage() {
                   {city}
                 </span>
                 {i < siteConfig.serviceAreas.length - 1 ? (
-                  <span aria-hidden="true" className="text-[clamp(1.2rem,2vw,2rem)] text-ink/25">
+                  <span aria-hidden="true" className="text-[clamp(1.2rem,2vw,2rem)] text-accent">
                     ✦
                   </span>
                 ) : null}
@@ -246,7 +250,7 @@ export default function HomePage() {
             <div data-reveal>
               <Eyebrow>Questions</Eyebrow>
               <h2 className="mt-5 text-[clamp(2.4rem,4.6vw,4rem)]">
-                Good to <em className="text-ink/50">know.</em>
+                Good to <em className="text-wave">know.</em>
               </h2>
               <p className="mt-5 max-w-[32ch] text-[15px] leading-relaxed text-ink-soft">
                 Something else on your mind? Text us at{" "}
