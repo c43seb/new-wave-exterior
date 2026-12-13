@@ -4,8 +4,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { Analytics } from "@/components/Analytics";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { SiteSparkle } from "@/components/SiteSparkle";
 import { siteConfig } from "@/lib/config";
 import { localBusinessSchema } from "@/lib/schema";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -48,6 +51,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema()) }}
         />
         <Analytics />
+        <SmoothScroll />
         <Header />
         <main id="main-content" className="pb-16 lg:pb-0">
           {children}

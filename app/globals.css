@@ -55,14 +55,10 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* No CSS scroll-behavior: smooth here: Lenis (components/SmoothScroll)
+   handles smoothing, and the two fight each other. */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

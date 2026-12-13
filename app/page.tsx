@@ -12,6 +12,8 @@ import { enabledServices } from "@/data/services";
 import { processSteps } from "@/data/process";
 import { galleryProjects } from "@/data/gallery";
 import { faqSchema } from "@/lib/schema";
+import { HomeAnimations } from "@/components/HomeAnimations";
+import { HeroShine } from "@/components/HeroShine";
 
 const windowGalleryProject = galleryProjects.find(
   (p) => p.slug === "lakeway-exterior-windows-01"
@@ -45,27 +47,29 @@ const reasons = [
 
 export default function HomePage() {
   return (
-    <>
+    <HomeAnimations>
       {/* Hero */}
       <section className="pb-9 pt-12 sm:pb-12 sm:pt-16">
         <Container>
           <div className="max-w-[640px]">
-            <Eyebrow>Residential window cleaning &middot; {siteConfig.serviceAreas[0]}, TX</Eyebrow>
-            <h1 className="mt-4 text-[2.4rem] leading-[0.98] tracking-tight sm:text-[3.6rem]">
-              Crystal-clear windows without the hassle.
+            <div data-hero>
+              <Eyebrow>Residential window cleaning &middot; {siteConfig.serviceAreas[0]}, TX</Eyebrow>
+            </div>
+            <h1 data-hero className="mt-4 text-[2.4rem] leading-[0.98] tracking-tight sm:text-[3.6rem]">
+              <HeroShine>Crystal-clear</HeroShine> windows without the hassle.
             </h1>
-            <p className="mt-4 max-w-[46ch] text-[16px] text-ink-soft sm:text-[18.5px]">
+            <p data-hero className="mt-4 max-w-[46ch] text-[16px] text-ink-soft sm:text-[18.5px]">
               Reliable window, screen, and pressure washing for homeowners in {siteConfig.serviceAreas[0]},{" "}
               {siteConfig.serviceAreas[1]}, and the surrounding Austin area. Request a free quote
               and hear back {siteConfig.responseTime}.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div data-hero className="mt-6 flex flex-wrap gap-3">
               <LinkButton href="/quote">Get a Free Quote — takes 30 seconds</LinkButton>
               <LinkButton href={siteConfig.textHref} variant="ghost">
                 Text Us
               </LinkButton>
             </div>
-            <p className="mt-5 text-[13.5px] text-ink-faint">
+            <p data-hero className="mt-5 text-[13.5px] text-ink-faint">
               Just your name, number, and address to get started &middot; Serving{" "}
               {siteConfig.serviceAreas.join(", ")}
             </p>
@@ -81,7 +85,7 @@ export default function HomePage() {
             title="Before & after"
             note="One real job below — screen and pressure washing are illustrated until we have real photos for those too."
           />
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div data-stagger className="grid gap-6 sm:grid-cols-3">
             {windowGalleryProject ? (
               <RealBeforeAfter project={windowGalleryProject} label="Window cleaning" />
             ) : (
@@ -101,7 +105,7 @@ export default function HomePage() {
             title="Services"
             note="Book one service or bundle several — the quote form covers it either way."
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {enabledServices.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
@@ -113,7 +117,7 @@ export default function HomePage() {
       <section className="py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Why homeowners choose us" title="Built on the details" />
-          <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-stagger className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r) => (
               <div key={r.title}>
                 <h3 className="text-[17px] font-bold">{r.title}</h3>
@@ -150,7 +154,7 @@ export default function HomePage() {
       <section className="border-y border-line bg-bg-raised py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="How it works" title="Three simple steps" />
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div data-stagger className="grid gap-8 sm:grid-cols-3">
             {processSteps.map((step, i) => (
               <div key={step.title} className="border-t-2 border-line-strong pt-4">
                 <span className="mb-2 block font-display text-[15px] font-bold text-accent">
@@ -168,7 +172,7 @@ export default function HomePage() {
       <section className="py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Service area" title="Proudly serving the Austin area" />
-          <div className="flex flex-wrap gap-3">
+          <div data-stagger className="flex flex-wrap gap-3">
             {siteConfig.serviceAreas.map((city) => (
               <span
                 key={city}
@@ -190,7 +194,7 @@ export default function HomePage() {
       <section className="border-t border-line py-14 sm:py-20">
         <Container>
           <SectionHeading eyebrow="Questions" title="Frequently asked questions" />
-          <div className="max-w-[720px]">
+          <div data-reveal className="max-w-[720px]">
             <FAQAccordion />
           </div>
         </Container>
@@ -203,7 +207,7 @@ export default function HomePage() {
       {/* Final CTA */}
       <section className="border-t border-line bg-bg-raised py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div data-reveal className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-[1.9rem] sm:text-[2.4rem]">Ready for clean windows?</h2>
               <p className="mt-2 max-w-[46ch] text-[15px] text-ink-soft">
@@ -219,6 +223,6 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
-    </>
+    </HomeAnimations>
   );
 }
