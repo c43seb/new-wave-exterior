@@ -4,7 +4,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { footerLinks } from "@/data/nav";
 import { SocialLinks } from "@/components/SocialLinks";
-import { Logo } from "@/components/Logo";
+import { LogoBadge } from "@/components/Logo";
 import { trackEvent } from "@/lib/analytics";
 
 export function Footer() {
@@ -13,7 +13,7 @@ export function Footer() {
       <div className="mx-auto max-w-wrap px-5 sm:px-10 lg:px-14">
         <div className="grid gap-12 border-b border-cream/10 pb-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Logo tone="cream" />
+            <LogoBadge />
             <p className="mt-5 max-w-[32ch] text-[14.5px] leading-relaxed text-cream/60">
               Window, screen and pressure washing for homes in {siteConfig.serviceAreas[0]} and the
               surrounding Austin area. Locally owned and operated.
