@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *   data-hero     — hero elements, animated in on load (in DOM order)
  *   data-reveal   — fades/slides up once when scrolled into view
  *   data-stagger  — its direct children reveal one after another on scroll
+ *   data-film     — scales up to full size as it scrolls into view (scrubbed)
  *
  * Content is fully visible without JS, and users with
  * prefers-reduced-motion get no animation at all.
@@ -41,6 +42,20 @@ export function HomeAnimations({ children }: { children: React.ReactNode }) {
             ease: "power2.out",
             scrollTrigger: { trigger: el, start: "top 85%", once: true },
           });
+        });
+
+        // The glass film grows to full size as it scrolls into view.
+        gsap.utils.toArray<HTMLElement>("[data-film]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { scale: 0.9, y: 40 },
+            {
+              scale: 1,
+              y: 0,
+              ease: "none",
+              scrollTrigger: { trigger: el, start: "top 100%", end: "top 30%", scrub: 0.6 },
+            },
+          );
         });
 
         gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {

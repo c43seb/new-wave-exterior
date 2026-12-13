@@ -11,13 +11,13 @@ export const serviceMedia: Record<string, { src: string; alt: string; position?:
     position: "50% 40%",
   },
   "screen-cleaning": {
-    src: "/images/site/screen-cleaning-driveway.jpg",
-    alt: "New Wave Exterior scrubbing a removed window screen on a drop cloth, with more screens waiting by the garage",
-    position: "50% 45%",
+    src: "/images/site/screen-rinsed.jpg",
+    alt: "A freshly rinsed window screen beaded with water, leaning against a limestone wall",
+    position: "50% 35%",
   },
   "pressure-washing": {
-    src: "/images/site/surface-cleaner-driveway.jpg",
-    alt: "New Wave Exterior running a surface cleaner down a driveway, leaving a clean strip behind",
-    position: "45% 55%",
+    src: "/images/site/driveway-half-washed.jpg",
+    alt: "A concrete driveway halfway through pressure washing: grimy on one side, clean and wet on the other",
+    position: "50% 50%",
   },
 };

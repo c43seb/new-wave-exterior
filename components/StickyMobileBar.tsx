@@ -61,7 +61,7 @@ export function StickyMobileBar() {
         </a>
         <Link
           href="/quote"
-          className="tap-target ml-auto flex flex-1 items-center justify-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-5 text-[14px] font-medium text-white"
+          className="tap-target ml-auto flex flex-1 items-center justify-center rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-5 text-[14px] font-medium text-white"
         >
           Free quote
         </Link>

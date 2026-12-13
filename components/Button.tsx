@@ -5,11 +5,11 @@ type Variant = "primary" | "ghost" | "light" | "glass";
 type Size = "md" | "sm" | "lg";
 
 const base =
-  "group/btn tap-target inline-flex items-center justify-center gap-2.5 rounded-full font-body font-medium leading-none whitespace-nowrap transition-[background,border-color,color,transform,box-shadow] duration-300 ease-out active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none";
+  "group/btn tap-target inline-flex items-center justify-center gap-2.5 rounded-full font-body font-medium leading-none whitespace-nowrap transition-[background,border-color,color,transform,box-shadow,filter] duration-300 ease-out active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] text-white border border-[#6bb8ff]/60 hover:from-[#5cb4ff] hover:to-[#2a82f0] shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_10px_30px_-8px_rgba(59,156,255,.7)]",
+    "bg-gradient-to-b from-[#2f86ee] to-[#1252c0] text-white border border-[#6bb8ff]/60 hover:brightness-[0.92] shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_10px_30px_-8px_rgba(59,156,255,.7)]",
   ghost:
     "bg-white/[0.03] text-ink border border-line-strong hover:border-accent hover:bg-accent/10",
   light: "bg-cream text-[#061423] border border-cream hover:bg-white hover:border-white shadow-[0_10px_30px_-10px_rgba(190,225,255,.5)]",

@@ -85,7 +85,7 @@ export function ServicesShowcase() {
               />
             );
           })}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#061423]/85 via-[#061423]/30 to-transparent" />
           <div className="absolute inset-x-6 bottom-6 flex items-end justify-between text-white">
             <p className="font-display text-[28px] leading-none">{current?.name}</p>
             <p className="label text-white/70">{String(active + 1).padStart(2, "0")} / {String(enabledServices.length).padStart(2, "0")}</p>

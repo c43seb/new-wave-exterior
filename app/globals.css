@@ -142,8 +142,16 @@ summary::-webkit-details-marker {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-wave {
+  .hero-wave,
+  .cta-wave,
+  .marquee-dup {
     display: none;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    row-gap: 8px;
   }
   *,
   *::before,
@@ -167,20 +175,17 @@ summary::-webkit-details-marker {
     linear-gradient(180deg, #04101c 0%, #061423 55%, #072039 100%);
 }
 
-/* The glowing ocean wave behind the hero: a white-on-black loop, tinted
-   blue by a multiply layer and screened onto the navy (black drops out). */
-.hero-wave {
+/* The glowing ocean wave (hero, and reprised in the closing call to action):
+   a white-on-black loop, tinted blue by a multiply layer and screened onto
+   the navy so the black drops out. */
+.wave-layer {
   position: absolute;
   inset: 0;
   isolation: isolate;
   mix-blend-mode: screen;
-  opacity: 0;
   pointer-events: none;
-  animation: hero-wave-in 2.4s var(--ease-out) 0.6s forwards;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 75%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 75%, transparent 100%);
 }
-.hero-wave video {
+.wave-layer video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -188,12 +193,27 @@ summary::-webkit-details-marker {
   object-fit: cover;
   object-position: 50% 60%;
 }
-.hero-wave::after {
+.wave-layer::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(100deg, #2f7dff 0%, #5cc4ff 50%, #2a5cff 100%);
   mix-blend-mode: multiply;
+}
+.hero-wave {
+  opacity: 0;
+  animation: hero-wave-in 2.4s var(--ease-out) 0.6s forwards;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 75%, transparent 100%);
+}
+.cta-wave {
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(to right, transparent 15%, #000 55%);
+  mask-image: linear-gradient(to right, transparent 15%, #000 55%);
+}
+.cta-wave video {
+  object-position: 65% 55%;
+  transform: scale(1.25);
 }
 @keyframes hero-wave-in {
   to {
@@ -235,13 +255,58 @@ summary::-webkit-details-marker {
   color: transparent;
 }
 
-.hero-lines {
-  opacity: 0;
-  animation: hero-lines-in 1.4s var(--ease-out) 0.9s both;
+/* Facts that sit on the glass film: stacked under it on phones, floating
+   over its lower edge as frosted cards on desktop. */
+.film-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
 }
-@keyframes hero-lines-in {
+@media (min-width: 640px) {
+  .film-facts {
+    gap: 10px;
+    padding: 10px;
+  }
+}
+@media (min-width: 1024px) {
+  .film-facts {
+    position: absolute;
+    inset: auto 24px 24px 24px;
+    padding: 0;
+    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The promise seal: circular type turning slowly around the logo. */
+.seal-spin {
+  animation: seal-spin 48s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes seal-spin {
   to {
-    opacity: 0.45;
+    transform: rotate(360deg);
+  }
+}
+
+/* Service-area marquee: one long line of towns drifting past. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 

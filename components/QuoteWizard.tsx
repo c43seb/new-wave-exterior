@@ -205,7 +205,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
     return (
       <div ref={rootRef} className={shell} role="status" aria-live="polite">
         <div className="quote-step flex flex-col items-start">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] text-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] text-white">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path className="quote-check" d="M5 12.5l4.5 4.5L19 7.5" />
             </svg>
@@ -220,7 +220,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
             <a
               href={siteConfig.phoneHref}
               onClick={() => trackEvent("phone_click", { location: "quote_success" })}
-              className="tap-target inline-flex items-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-6 text-[14.5px] font-medium text-white"
+              className="tap-target inline-flex items-center rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-6 text-[14.5px] font-medium text-white"
             >
               Call {siteConfig.phone}
             </a>
@@ -331,7 +331,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
                 type="button"
                 disabled={!services.length}
                 onClick={() => go(1)}
-                className="tap-target inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-7 text-[14.5px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-30"
+                className="tap-target inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-7 text-[14.5px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-[0.92] disabled:cursor-not-allowed disabled:opacity-30"
               >
                 Continue
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -402,7 +402,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
               <button
                 type="button"
                 onClick={() => go(2)}
-                className="tap-target inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-7 text-[14.5px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-110"
+                className="tap-target inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] px-7 text-[14.5px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-[0.92]"
               >
                 {windowCount || windowSide || message ? "Continue" : "Skip for now"}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -523,7 +523,7 @@ export function QuoteWizard({ variant = "card", id }: { variant?: "card" | "page
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group/btn tap-target inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] py-1.5 pl-7 pr-1.5 text-[15px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-110 disabled:opacity-60"
+                className="group/btn tap-target inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] py-1.5 pl-7 pr-1.5 text-[15px] font-medium text-white transition-[filter,opacity] duration-200 hover:brightness-[0.92] disabled:opacity-60"
               >
                 {status === "submitting" ? "Sending…" : "Get my free quote"}
                 <span aria-hidden="true" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-bg text-ink transition-transform duration-300 group-hover/btn:-rotate-45">

@@ -76,7 +76,7 @@ export function Header() {
           </a>
           <Link
             href="/quote"
-            className="tap-target hidden items-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] px-5 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_8px_24px_-8px_rgba(59,156,255,.8)] transition-[filter] duration-300 hover:brightness-110 sm:inline-flex"
+            className="tap-target hidden items-center rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] px-5 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_8px_24px_-8px_rgba(59,156,255,.8)] transition-[filter] duration-300 hover:brightness-[0.92] sm:inline-flex"
           >
             Free quote
           </Link>
@@ -136,7 +136,7 @@ export function Header() {
             <Link
               href="/quote"
               onClick={() => setOpen(false)}
-              className="tap-target col-span-2 flex items-center justify-center rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] text-[14.5px] font-medium text-white"
+              className="tap-target col-span-2 flex items-center justify-center rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.8)] text-[14.5px] font-medium text-white"
             >
               Get a free quote
             </Link>

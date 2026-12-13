@@ -74,7 +74,7 @@ export default function AboutPage() {
       <section className="ocean-band rounded-t-sheet py-24 text-cream sm:py-32">
         <Container>
           <h2 className="text-[clamp(2.4rem,5vw,4.4rem)]">
-            What we <em className="text-cream/50">focus on.</em>
+            What we <em className="text-[#9fd8ff]">focus on.</em>
           </h2>
           <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-cream/10 bg-cream/10 sm:grid-cols-2">
             {values.map((v, i) => (

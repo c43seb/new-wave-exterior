@@ -122,7 +122,7 @@ export function HeroWindow() {
       aria-labelledby="hero-title"
     >
       {/* Glowing ocean wave behind the type (tinted in CSS) */}
-      <div aria-hidden="true" className="hero-wave">
+      <div aria-hidden="true" className="wave-layer hero-wave">
         <video src="/videos/wave.mp4" autoPlay muted loop playsInline preload="auto" />
       </div>
 
@@ -263,7 +263,7 @@ export function HeroWindow() {
           />
           <button
             type="submit"
-            className="group/btn tap-target inline-flex shrink-0 items-center gap-3 rounded-full bg-gradient-to-b from-[#4aa8ff] to-[#1f74e0] py-1.5 pl-5 pr-1.5 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.9)] transition-[filter] duration-300 hover:brightness-110"
+            className="group/btn tap-target inline-flex shrink-0 items-center gap-3 rounded-full bg-gradient-to-b from-[#2f86ee] to-[#1252c0] py-1.5 pl-5 pr-1.5 text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.3),0_10px_28px_-10px_rgba(59,156,255,.9)] transition-[filter] duration-300 hover:brightness-[0.92]"
           >
             <span className="hidden xs:inline">Get my free quote</span>
             <span className="xs:hidden">Get quote</span>
