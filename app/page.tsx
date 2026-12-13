@@ -10,6 +10,7 @@ import { HeroWindow } from "@/components/HeroWindow";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { WordFill } from "@/components/WordFill";
 import { QuoteWizard } from "@/components/QuoteWizard";
+import { JobClips } from "@/components/JobClips";
 import { siteConfig } from "@/lib/config";
 import { processSteps } from "@/data/process";
 import { faqSchema } from "@/lib/schema";
@@ -80,6 +81,22 @@ export default function HomePage() {
             note="Book one or bundle them — pick everything you need in the quote and we'll handle it in a single trip."
           />
           <ServicesShowcase />
+        </Container>
+      </section>
+
+      {/* On the job — real footage */}
+      <section className="pb-28 sm:pb-40">
+        <Container>
+          <SectionHeading
+            eyebrow="On the job"
+            title={
+              <>
+                See us <em className="text-ink/50">at work.</em>
+              </>
+            }
+            note="Real footage from real homes — not stock video."
+          />
+          <JobClips />
         </Container>
       </section>
 
