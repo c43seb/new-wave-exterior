@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { Analytics } from "@/components/Analytics";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { SiteSparkle } from "@/components/SiteSparkle";
 import { siteConfig } from "@/lib/config";
 import { localBusinessSchema } from "@/lib/schema";
 import "lenis/dist/lenis.css";
