@@ -2,13 +2,28 @@ import Link from "next/link";
 import { Service } from "@/data/services";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { LinkButton } from "@/components/Button";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 export function ServiceCard({ service, detailed = false }: { service: Service; detailed?: boolean }) {
   return (
-    <article
-      id={service.slug}
-      className="flex scroll-mt-24 flex-col gap-4 border border-line bg-bg-raised p-6 sm:p-8"
-    >
+    <article id={service.slug} className="h-full scroll-mt-24">
+      {/* Cursor-following light over the card, like light moving across glass. */}
+      <SpotlightCard
+        theme="dark"
+        spotlightColor="var(--accent)"
+        intensity={0.1}
+        spotlightSize={260}
+        borderGlow={0.9}
+        proximity={60}
+        className="flex h-full flex-col gap-4 p-6 sm:p-8"
+        style={
+          {
+            "--spotlight-card-surface": "var(--bg-raised)",
+            "--spotlight-card-border": "var(--line)",
+            "--spotlight-card-shadow": "none",
+          } as React.CSSProperties
+        }
+      >
       <div className="flex items-start justify-between gap-3">
         <div className="text-accent">
           <ServiceIcon slug={service.slug} />
@@ -80,6 +95,7 @@ export function ServiceCard({ service, detailed = false }: { service: Service; d
           </LinkButton>
         </div>
       )}
+      </SpotlightCard>
     </article>
   );
 }

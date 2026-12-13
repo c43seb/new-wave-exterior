@@ -13,6 +13,7 @@ import { processSteps } from "@/data/process";
 import { galleryProjects } from "@/data/gallery";
 import { faqSchema } from "@/lib/schema";
 import { HomeAnimations } from "@/components/HomeAnimations";
+import { HeroShine } from "@/components/HeroShine";
 
 const windowGalleryProject = galleryProjects.find(
   (p) => p.slug === "lakeway-exterior-windows-01"
@@ -55,7 +56,7 @@ export default function HomePage() {
               <Eyebrow>Residential window cleaning &middot; {siteConfig.serviceAreas[0]}, TX</Eyebrow>
             </div>
             <h1 data-hero className="mt-4 text-[2.4rem] leading-[0.98] tracking-tight sm:text-[3.6rem]">
-              Crystal-clear windows without the hassle.
+              <HeroShine>Crystal-clear</HeroShine> windows without the hassle.
             </h1>
             <p data-hero className="mt-4 max-w-[46ch] text-[16px] text-ink-soft sm:text-[18.5px]">
               Reliable window, screen, and pressure washing for homeowners in {siteConfig.serviceAreas[0]},{" "}
