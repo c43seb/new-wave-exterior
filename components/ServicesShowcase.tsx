@@ -56,7 +56,7 @@ export function ServicesShowcase() {
                   </p>
                   {m ? (
                     <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-card lg:hidden">
-                      <Image src={m.src} alt={m.alt} fill sizes="90vw" className="object-cover" />
+                      <Image src={m.src} alt={m.alt} fill sizes="90vw" className="object-cover" style={{ objectPosition: m.position }} />
                     </div>
                   ) : null}
                 </div>
@@ -78,6 +78,7 @@ export function ServicesShowcase() {
                 alt={i === active ? m.alt : ""}
                 fill
                 sizes="40vw"
+                style={{ objectPosition: m.position }}
                 className={`object-cover transition-[opacity,transform] duration-[900ms] ease-out ${
                   i === active ? "scale-100 opacity-100" : "scale-[1.06] opacity-0"
                 }`}

@@ -56,7 +56,7 @@ export default function ServicesPage() {
               <div className={`grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
                 {m ? (
                   <div data-reveal className="relative aspect-[4/5] overflow-hidden rounded-card bg-bg-sunken">
-                    <Image src={m.src} alt={m.alt} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
+                    <Image src={m.src} alt={m.alt} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" style={{ objectPosition: m.position }} />
                   </div>
                 ) : null}
                 <div data-reveal>
