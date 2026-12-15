@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { Eyebrow } from "@/components/SectionHeading";
-import { QuoteWizard } from "@/components/QuoteWizard";
+import { BlueworksForm } from "@/components/BlueworksForm";
 import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -45,7 +45,12 @@ export default function QuotePage() {
               .
             </p>
           </div>
-          <QuoteWizard variant="page" />
+          <div>
+            <p className="mb-4 text-[15px] leading-relaxed text-ink-soft">
+              Your online estimate is a starting price. We&rsquo;ll confirm your exact quote once we see your home.
+            </p>
+            <BlueworksForm />
+          </div>
         </div>
       </Container>
     </section>

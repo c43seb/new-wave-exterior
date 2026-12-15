@@ -9,7 +9,6 @@ import { HomeAnimations } from "@/components/HomeAnimations";
 import { HeroWindow } from "@/components/HeroWindow";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { WordFill } from "@/components/WordFill";
-import { QuoteWizard } from "@/components/QuoteWizard";
 import { JobClips } from "@/components/JobClips";
 import { LoopVideo } from "@/components/LoopVideo";
 import { siteConfig } from "@/lib/config";
@@ -203,7 +202,7 @@ export default function HomePage() {
                 Your price, <em className="text-wave">without the back-and-forth.</em>
               </h2>
               <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-ink-soft">
-                {`Three quick taps and your number. We'll reply ${siteConfig.responseTime} with a price and a few open dates — no obligation, no pressure.`}
+                {`A few quick questions and your number. We'll reply ${siteConfig.responseTime} with a price and a few open dates — no obligation, no pressure.`}
               </p>
               <div className="mt-10 border-t border-line pt-6">
                 <p className="label text-ink-faint">Rather talk?</p>
@@ -217,8 +216,16 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            <div data-reveal>
-              <QuoteWizard id="quote-start" />
+            <div data-reveal className="glass-card flex flex-col justify-between gap-10 rounded-sheet p-8 sm:p-12">
+              <p className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.05] text-ink">
+                Tell us about your home, <em className="text-wave">get your starting price.</em>
+              </p>
+              <div>
+                <LinkButton href="/quote" size="lg">
+                  Start my free quote
+                  <ArrowDisc />
+                </LinkButton>
+              </div>
             </div>
           </div>
         </Container>
@@ -356,7 +363,7 @@ export default function HomePage() {
                 Get a free quote in under a minute. We&rsquo;ll handle the rest.
               </p>
               <div data-reveal className="mt-9 flex flex-wrap items-center gap-3">
-                <LinkButton href="/#quote" variant="light" size="lg">
+                <LinkButton href="/quote" variant="light" size="lg">
                   Get my free quote
                   <ArrowDisc inverse />
                 </LinkButton>
